@@ -28,14 +28,14 @@ Contact: Dharmendra Kumar Singh, dksingh05@ntpc.co.in
 
 | Path | Contents |
 |---|---|
-| `Python Codes/` | All notebooks and scripts (see the run order below) |
-| `nn_models_*/` | Shallow and deep MLP checkpoints (`.pt`), three seeds per model |
-| `fft_*/` | FT-Transformer checkpoints (`.pt`) |
-| `catboost_*/` | CatBoost models (`.cbm`), each with a `.json` sidecar (feature names, physics constants, depth) |
-| `loso_wd_selection/` | Leave-one-source-out weight-decay selection: outputs, `fold_signature.json` and the Rule A / Rule B checkpoints |
-| `figures/` | Figures |
-| `*.csv`, `*.png` (top level) | Results (see "Where each result in the paper comes from") |
-| `*.xlsx`, `*.json` (top level) | Processed datasets and the equation parameters |
+| top level | All notebooks (see the run order below) |
+| `SCMT7_Final_Data/nn_models_*/` | Shallow and deep MLP checkpoints (`.pt`), three seeds per model |
+| `SCMT7_Final_Data/ftt_*/` | FT-Transformer checkpoints (`.pt`) |
+| `SCMT7_Final_Data/catboost_*/` | CatBoost models (`.cbm`), each with a `.json` sidecar (feature names, physics constants, depth) |
+| `SCMT7_Final_Data/loso_wd_selection/` | Leave-one-source-out weight-decay selection: outputs, `fold_signature.json` and the Rule A / Rule B checkpoints |
+| `SCMT7_Final_Data/figures/` | Figures |
+| `SCMT7_Final_Data/*.csv`, `*.png` | Results (see "Where each result in the paper comes from") |
+| `SCMT7_Final_Data/*.xlsx`, `*.json` | Processed datasets and the equation parameters |
 
 The models are 180 files in 60 model families: 162 `.pt` and 18 `.cbm`.
 
@@ -45,26 +45,26 @@ The models are 180 files in 60 model families: 162 `.pt` and 18 `.cbm`.
 
 The notebooks were written for **Google Colab** and expect all files in `/content/drive/MyDrive/SCMT7_Final_Data`.
 
-- **Simplest:** copy this repository's contents into that Google Drive folder and run the notebooks in Colab.
-- **Elsewhere:** change `DRIVE_DIR` at the top of each notebook. The master ranking, the LOSO selection, `equation_mean1000.py` and the UHPC scripts also read the folder from the environment variable `SCMT7_DIR`.
+- **Simplest:** copy the `SCMT7_Final_Data` folder to `MyDrive` in your Google Drive, then open the notebooks in Colab and run them.
+- **Elsewhere:** change `DRIVE_DIR` at the top of each cell. The equation-averaging cell, the LOSO selection, the master ranking and the two UHPC cells also read the folder from the environment variable `SCMT7_DIR`.
 
 **Requirements:** Python 3, PyTorch, NumPy, pandas, SciPy, scikit-learn, CatBoost, SHAP, openpyxl and matplotlib.
 
 ### Run order
 
-| Step | File | What it does |
+| Step | Notebook | What it does |
 |---|---|---|
-| 1 | `SCMT7_Final_Pipeline_Raw_Features.ipynb` | Cell 1 cleans the compiled development data (5,663 → 5,545 mixes). Cell 2 runs the 1,000-split study of the equation (`cv_parameters.csv`, `cv_parameter_stats.csv`, `cv_candidates.csv`). The rest trains the raw-feature baselines. |
-| 2 | `equation_mean1000.py` | Averages the 1,000 fits into the published equation (`equation_params_mean1000.json`) |
-| 3 | `OOD3_Rawdata_Creation_Pipeline.ipynb` | Cell 1 rebuilds OOD2 from its original source file (see "OOD2" below). Cell 2 builds OOD3 from Li et al.'s database. Cell 3 removes duplicates within and across the OOD sets and the development set (it rewrites `OOD2.xlsx` with the same 200 rows). Cell 4 computes the OOD shift statistics (`ood_shift_summary.csv`, `ood_feat_OOD1/2/3.csv`, `ood_pca.png`) |
-| 4 | `SCMT7_Final_Pipeline_Physics_Features.ipynb`, `SCMT7_Final_Pipeline_Raw_Physics_Features.ipynb` | Train the physics and raw-plus-physics models without weight decay |
-| 5 | `SCMT7_Final_Pipeline_Raw_Weight_Decay.ipynb`, `SCMT7_Final_Pipeline_Physics_Weight_Decay.ipynb`, `SCMT7_Final_Pipeline_Raw_Physics_Weight_Decay.ipynb` | Train the weight-decayed models at the oracle values |
+| 1 | `SCMT7_Final_Pipeline_Raw_Features.ipynb`, cells 1–3 | Cell 1 cleans the compiled development data (5,663 → 5,545 mixes). Cell 2 runs the 1,000-split study of the equation (`cv_parameters.csv`, `cv_parameter_stats.csv`, `cv_candidates.csv`). Cell 3 averages the 1,000 fits into the published equation (`equation_params_mean1000.json`) and, if the OOD files exist, scores it on OOD1–3 |
+| 2 | `OOD3_Rawdata_Creation_Pipeline.ipynb` | Cell 1 rebuilds OOD2 from its original source file (see "OOD2" below). Cell 2 builds OOD3 from Li et al.'s database. Cell 3 removes duplicates within and across the OOD sets and the development set (it rewrites `OOD2.xlsx` with the same 200 rows). Cell 4 computes the OOD shift statistics (`ood_shift_summary.csv`, `ood_feat_OOD1/2/3.csv`, `ood_pca.png`) |
+| 3 | `SCMT7_Final_Pipeline_Raw_Features.ipynb`, cells 4–14 | Train the raw-feature models without weight decay (MLPs, CatBoost, FT-Transformers), then evaluate them |
+| 4 | `SCMT7_Final_Pipeline_Physics_Features.ipynb`, `SCMT7_Final_Pipeline_Raw+Physics_Features.ipynb` | Train the physics and raw-plus-physics models without weight decay |
+| 5 | `SCMT7_Final_Pipeline_Raw_Weight_Decay.ipynb`, `SCMT7_Final_Pipeline_Physics_Weight_Decay.ipynb`, `SCMT7_Final_Pipeline_Raw+Physics+Weight_Decay.ipynb` | Train the weight-decayed models at the oracle values |
 | 6 | `SCMT7_Final_Pipeline_Grid_Search.ipynb` | Leave-one-source-out weight-decay selection (Rule A and Rule B), retrains the selected networks on the 80:20 split and saves them to `loso_wd_selection/` |
-| 7 | `SCMT7_Final_Pipeline_all_prediction_Extra_work.ipynb` | Master ranking of every model and the equation on OOD1–3 with the paired bootstrap, then SHAP, physics-consistency tests, partial dependence, the Abrams slope and figures |
-| 8 | `SCMT7_Final_Pipeline_Stress_test.ipynb` | Stress tests |
-| 9 | `uhpc_stress_test_all_models.py`, `uhpc_equation_extension.py` | UHPC stress test of every model, and the extended equation |
+| 7 | `SCMT7_Final_Pipeline_all_prediction.ipynb` | Cell 1 is the master ranking of every model and the equation on OOD1–3 with the paired bootstrap. Cell 2 is the UHPC stress test of every model |
+| 8 | `SCMT7_Final_Pipeline_all_prediction_Extra_work.ipynb` | Cell 1 is the same master ranking as step 7 (no need to run it twice). Cells 2–8: SHAP, physics-consistency tests, figures, partial dependence, the Abrams slope and the composition-gated ensemble. Cell 9: the extended equation for UHPC |
+| 9 | `SCMT7_Final_Pipeline_Stress_test.ipynb` | Cell 1: stress tests on extreme mixes. Cell 2: the statistics of Table 1 |
 
-Steps 4 and 5 each end with an evaluation cell. Those cells are superseded by the master ranking in step 7, which produces the numbers in the paper.
+The notebooks in steps 3–5 end with evaluation cells (`SCMT7_Final_Pipeline_Raw+Physics_Features.ipynb` has two). Those cells are superseded by the master ranking in step 7, which produces the numbers in the paper.
 
 **Settings used for every network** (as in the paper):
 - 80:20 split by row with seed 42 (4,436 training / 1,109 test mixes);
@@ -93,7 +93,7 @@ import torch
 ck = torch.load("loso_wd_selection/checkpoints/selu_phys_losogeo1.21_seed0.pt", map_location="cpu", weights_only=False)
 ```
 
-`build_features` and `build_net` in the master-ranking cell (step 7) rebuild the features and the network from these fields. The UHPC script in step 9 contains a standalone copy of both.
+`build_features` and `build_net` in the master-ranking cell (step 7) rebuild the features and the network from these fields. The UHPC cell in the same notebook contains its own copy of both.
 
 **Model names** follow `<activation>[_deep]_<features>_<weight decay>_seed<k>`:
 - **Features:** none = raw masses, `phys` = 14 physics-informed features, `rawphys` = both (23 inputs; the shared specimen flag is counted once).
@@ -116,7 +116,7 @@ Retraining from scratch gives results within about 0.001 R² of the paper for th
 
 | Paper | File |
 |---|---|
-| Table 1 | Computed from `Concrete_Compressive_Strength_Dataset_Deduplicated.xlsx` |
+| Table 1 | Cell 2 of `SCMT7_Final_Pipeline_Stress_test.ipynb`, from `Concrete_Compressive_Strength_Dataset_Deduplicated.xlsx` |
 | Section 2.2 (equation parameters, coefficient of variation, held-out R²) | `equation_params_mean1000.json`, `cv_parameters.csv`, `cv_parameter_stats.csv` |
 | Section 2.1 ("at most 1.4% outside the training range") | `ood_shift_summary.csv` |
 | Table 2 (OOD column) and Table 4 | `ood_all_models_ranked.csv` (seed ensembles, paired-bootstrap CIs), `ood_all_models_by_seed.csv` |
@@ -134,11 +134,11 @@ Retraining from scratch gives results within about 0.001 R² of the paper for th
 
 Every model, the equation included, fails on 810 ultra-high-performance concrete mixes (`UHPC_data.xlsx`, Marani et al. 2020, all taken as cubes): the equation gives R² 0.07 and underpredicts by 30 MPa on average.
 
-`uhpc_equation_extension.py` keeps the 13 published parameters fixed and adds the following terms, which all vanish for ordinary concrete:
+Cell 9 of `SCMT7_Final_Pipeline_all_prediction_Extra_work.ipynb` keeps the 13 published parameters fixed and adds the following terms, which all vanish for ordinary concrete:
 - add **0.46 QP + 0.77 LP** inside the bracket of Eq. (1), where QP is quartz powder and LP is limestone powder in kg/m³;
 - multiply Eq. (3) by **1.17 (1 + 0.0014 Fi)**, where Fi is steel fibre in kg/m³.
 
-With these terms R² rises to 0.77 in 10-fold blocked cross-validation (contiguous blocks of rows; the rows are grouped by study). Nano silica and curing temperature added nothing. The script also reports the other variants and a drop-one-term ablation.
+With these terms R² rises to 0.77 in 10-fold blocked cross-validation (contiguous blocks of rows; the rows are grouped by study). Nano silica and curing temperature added nothing. The cell also reports the other variants and a drop-one-term ablation.
 
 ---
 
@@ -161,7 +161,7 @@ The datasets come from the sources below; please cite them. Processed versions a
 
 **OOD2.** The source licence does not allow sharing modified versions, so OOD2 is not included. To rebuild it:
 1. Download `1-s2.0-S2405844023092447-mmc1.xlsx` from the article page.
-2. Put it in the data folder.
+2. Put it in `SCMT7_Final_Data` in your Google Drive (`MyDrive/SCMT7_Final_Data`).
 3. Run cell 1 of `OOD3_Rawdata_Creation_Pipeline.ipynb`.
 
 The cell reproduces the files used in the paper exactly: 231 rows with 64 labelled cylinder, and 200 rows after removing repeats with 61 labelled cylinder.
