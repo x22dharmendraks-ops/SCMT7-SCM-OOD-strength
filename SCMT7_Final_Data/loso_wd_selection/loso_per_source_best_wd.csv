@@ -1,0 +1,19 @@
+features,activation,held_out,n,best_wd,held_out_R2
+physics,relu,Guangxi University (2024),1580,10.0,0.724378849873569
+physics,relu,Liu W. (2026),1448,2.0,0.5257531854927562
+physics,relu,"Yeh, I. C. (1998)",1005,3.0,0.8057113991063065
+physics,relu,"Shah, H. A. (2022)",782,10.0,0.7154767926894997
+physics,relu,ciclab ntust (2022),578,0.5,0.5716421776658873
+physics,relu,Rathakrishnan V. (2022),152,0.5,-1.0813224458774495
+physics,sigmoid,Guangxi University (2024),1580,3.0,0.704499913924606
+physics,sigmoid,Liu W. (2026),1448,0.2,0.5196923715194894
+physics,sigmoid,"Yeh, I. C. (1998)",1005,0.5,0.8045803078137632
+physics,sigmoid,"Shah, H. A. (2022)",782,5.0,0.7157648689988655
+physics,sigmoid,ciclab ntust (2022),578,0.1,0.6019463594791206
+physics,sigmoid,Rathakrishnan V. (2022),152,0.03,-0.4941029750682777
+physics,selu,Guangxi University (2024),1580,10.0,0.7266749759024634
+physics,selu,Liu W. (2026),1448,0.1,0.5399052714591226
+physics,selu,"Yeh, I. C. (1998)",1005,1.0,0.8200616460092393
+physics,selu,"Shah, H. A. (2022)",782,10.0,0.7221374809315795
+physics,selu,ciclab ntust (2022),578,0.2,0.6129240688503659
+physics,selu,Rathakrishnan V. (2022),152,0.5,-1.689433268919982

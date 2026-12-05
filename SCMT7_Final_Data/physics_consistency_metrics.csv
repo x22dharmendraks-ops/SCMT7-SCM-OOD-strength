@@ -1,0 +1,6 @@
+model,water_sign_ok,water_mono,water_corr_eq,cement_sign_ok,cement_mono,cement_corr_eq,sf_sign_ok,sf_mono,sf_corr_eq,age_rising,age_concave,age_corr_eq,abrams_slope_neg,abrams_linR2,neg_preds,over150,kendall_vs_eq
+deep FT (wd16),1,1.0,1.0,1,1.0,0.999,1,1.0,0.996,1,0.75,0.993,1,0.995,0,0,0.854
+SELU MLP (wd1),1,1.0,1.0,1,1.0,1.0,1,1.0,1.0,1,0.75,0.998,1,0.999,19,0,0.885
+sigmoid MLP (wd0.5),1,1.0,1.0,1,1.0,1.0,1,1.0,1.0,1,0.75,0.997,1,0.998,4,0,0.879
+ReLU MLP (wd3),1,1.0,0.999,1,1.0,1.0,1,1.0,1.0,1,0.88,0.997,1,1.0,0,0,0.872
+equation,1,1.0,1.0,1,1.0,1.0,1,1.0,1.0,1,0.88,1.0,1,0.997,3,0,1.0

@@ -1,0 +1,5 @@
+group,n,DATA (measured),deep FT (wd16),SELU MLP (wd1),sigmoid MLP (wd0.5),ReLU MLP (wd3),equation
+all mixes,5545,2.43,2.19,2.56,2.45,2.4,2.38
+OPC (SCM<5%),1595,2.51,2.14,2.63,2.55,2.49,2.34
+"fly-ash/slag (SF<2%, SCM>5%)",2448,2.24,2.01,2.33,2.2,2.11,2.22
+silica fume (>2%),1599,2.97,2.93,3.21,3.07,3.08,2.84

@@ -1,0 +1,46 @@
+{
+  "model": "catboost",
+  "tag": "catboost_d4",
+  "seed": 2,
+  "depth": 4,
+  "iterations": 5000,
+  "learning_rate": 0.03,
+  "l2_leaf_reg": 3.0,
+  "early_stopping": false,
+  "validation_split": false,
+  "features": "raw",
+  "feature_names": [
+    "cement",
+    "fly_ash",
+    "silica_fume",
+    "slag",
+    "water",
+    "superplasticizer",
+    "coarse_agg",
+    "fine_agg",
+    "age",
+    "is_cube"
+  ],
+  "split_seed": 42,
+  "test_frac": 0.2,
+  "metrics": {
+    "train_r2": 0.9711614347915937,
+    "train_rmse": 3.6557162824949305,
+    "train_bias": 0.0005646537517357632,
+    "test_r2": 0.9333871232639958,
+    "test_rmse": 5.302448431093451,
+    "test_bias": -0.14812682822137282
+  },
+  "feature_importance": {
+    "cement": 17.383308162575812,
+    "fly_ash": 2.4188061631894464,
+    "silica_fume": 13.446653229197349,
+    "slag": 7.4175227220999815,
+    "water": 21.426412802216486,
+    "superplasticizer": 11.471123854013602,
+    "coarse_agg": 4.385247048208718,
+    "fine_agg": 5.092932031028192,
+    "age": 16.49578854820581,
+    "is_cube": 0.4622054392646053
+  }
+}

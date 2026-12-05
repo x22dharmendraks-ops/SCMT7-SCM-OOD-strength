@@ -1,0 +1,4 @@
+activation,seed,weight_norm,philosophy,train_r2,train_rmse,train_bias,test_r2,test_rmse,test_bias
+selu,0,21.152986526489258,"scaled exponential-linear, self-normalising (fixed lambda,alpha), negative saturation, unbounded positive",0.9611846677557653,4.241185933857207,0.3982267183183858,0.8844961705941713,6.98225250113253,0.29378452181663667
+selu,1,21.47726821899414,"scaled exponential-linear, self-normalising (fixed lambda,alpha), negative saturation, unbounded positive",0.9635698052458157,4.108813272200687,-0.9141748919881295,0.8876565421340084,6.886067131761622,-1.0419536060749657
+selu,2,22.079126358032227,"scaled exponential-linear, self-normalising (fixed lambda,alpha), negative saturation, unbounded positive",0.964733051880969,4.042682159157144,0.1122418328300253,0.8728906891960642,7.324635891459913,-0.13725728686638208
