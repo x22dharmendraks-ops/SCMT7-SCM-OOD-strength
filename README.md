@@ -4,7 +4,7 @@ Code, trained models and results for the paper
 
 > Singh, D.K., Mauriya, V.K., Mandal, D., Panjala, S.: **Prediction of Compressive Strength for Supplementary-Cementitious-Material Concrete under Distribution Shift using Physics-Informed Features and Weight Regularization in Machine-Learning Models.** SCMT7 & ICSBS2027, Lecture Notes in Civil Engineering, Springer.
 
-Archived release: [Zenodo DOI]
+Archived release (v1.0.1): https://doi.org/10.5281/zenodo.24886190 (all versions: https://doi.org/10.5281/zenodo.24886189)
 Contact: Dharmendra Kumar Singh, dksingh05@ntpc.co.in
 
 ---
@@ -170,6 +170,10 @@ The cell reproduces the files used in the paper exactly: 231 rows with 64 labell
 
 ---
 
+## AI assistance
+
+Parts of the code in this repository were written with the help of an AI agent (Claude, Anthropic). The authors ran the code in Google Colab notebooks and take responsibility for the results.
+
 ## Licence
 
 - **Code:** MIT License (see `LICENSE`).
@@ -177,4 +181,4 @@ The cell reproduces the files used in the paper exactly: 231 rows with 64 labell
 
 ## How to cite
 
-Please cite the paper above and this repository ([Zenodo DOI]).
+Please cite the paper above and this repository (https://doi.org/10.5281/zenodo.24886190).
